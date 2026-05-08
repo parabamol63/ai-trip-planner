@@ -1,7 +1,8 @@
 import { Button } from '@/components/ui/button';
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { IoMdSend } from "react-icons/io";
-import { GetPlaceDetails, PHOTO_REF_URL } from '@/service/GlobalApi';
+import { getBestDestinationPhoto } from '@/service/GlobalApi';
+import { toast } from 'sonner';
 
 function InfoSection({trip}) {
 
@@ -10,33 +11,87 @@ function InfoSection({trip}) {
     trip&&GetPlacePhoto();
   },[trip])
 
-    const GetPlacePhoto=async()=>{
-    const data={
-      textQuery:trip?.userSelection?.location?.label
+  const GetPlacePhoto = async () => {
+    if (trip?.coverImageUrl) {
+      setPhotoUrl(trip.coverImageUrl)
+      return
     }
-    const result= await GetPlaceDetails(data).then(resp=>{
-      // console.log(resp.data.places[0].photos[3].name)
-       const PhotoUrl=PHOTO_REF_URL.replace('{NAME}',resp.data.places[0].photos[3].name)
-       setPhotoUrl(PhotoUrl);
-     
-    })
+
+    const locationLabel = trip?.userSelection?.location?.label
+    if (!locationLabel) {
+      setPhotoUrl(undefined)
+      return
+    }
+
+    try {
+      const bestPhotoUrl = await getBestDestinationPhoto(locationLabel)
+      setPhotoUrl(bestPhotoUrl || undefined)
+    } catch (error) {
+      console.error('Failed to fetch destination photo:', error)
+      setPhotoUrl(undefined)
+    }
   }
 
-  //      '/road-trip-vacation.jpg'
+  const handleShareTrip = async () => {
+    if (!trip?.id) {
+      toast.error('Trip link is not ready yet.');
+      return;
+    }
+
+    const tripUrl = `${window.location.origin}/view-trip/${trip.id}`;
+    const shareData = {
+      title: `${trip?.userSelection?.location?.label || 'My Trip'} - Orbit Odyssey`,
+      text: `Check out this trip plan for ${trip?.userSelection?.location?.label || 'my destination'}.`,
+      url: tripUrl,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+
+      await navigator.clipboard.writeText(tripUrl);
+      toast.success('Trip link copied to clipboard.');
+    } catch (error) {
+      if (error?.name === 'AbortError') {
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(tripUrl);
+        toast.success('Trip link copied to clipboard.');
+      } catch (clipboardError) {
+        console.error('Failed to share trip:', clipboardError);
+        toast.error('Unable to share this trip right now.');
+      }
+    }
+  };
 
   return (
-    <div>   
-        <img src={photoUrl ? photoUrl : '/public/road-trip-vacation.jpg'}  className= 'h-[330px] w-full object-cover rounded-xl' /> 
-        <div className='flex justify-between items-center'>
-          <div className='my-6 flex flex-col gap-2'>
-            <h2 className='font-bold text-2xl'>{trip?.userSelection?.location?.label}</h2>
-            <div className='flex gap-6 mt-4'>
-                    <h2 className='bg-gray-200 font-medium text-gray-600 rounded-full p-1 px-4 md:text-md'>🗓️ {trip?.userSelection?.noOfDays} Day</h2>
-                    <h2 className='bg-gray-200 font-medium text-gray-600 rounded-full p-1 px-4 md:text-md'>👩‍👧‍👦 Number of Traveler : {trip?.userSelection?.traveler} </h2>
-                    <h2 className='bg-gray-200 font-medium text-gray-600 rounded-full p-1 px-4 md:text-md'>💵 {trip?.userSelection?.budget} Budget </h2>
+    <div className='space-y-5'>   
+        <div className='overflow-hidden rounded-2xl border bg-white shadow-sm'>
+          <img src={photoUrl ? photoUrl : '/road-trip-vacation.jpg'} alt={trip?.userSelection?.location?.label || 'Trip destination'} className= 'h-[280px] w-full object-cover sm:h-[340px] lg:h-[380px]' />
+        </div>
+        <div className='flex flex-col gap-5 rounded-2xl border bg-white p-5 shadow-sm lg:flex-row lg:items-start lg:justify-between'>
+          <div className='flex flex-col gap-4'>
+            <div>
+              <h2 className='text-3xl font-bold text-slate-900'>{trip?.userSelection?.location?.label}</h2>
+            </div>
+            <div className='flex flex-wrap gap-3'>
+                    <div className='rounded-full bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700'>🗓️ {trip?.userSelection?.noOfDays} Day</div>
+                    <div className='rounded-full bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700'>👩‍👧‍👦 Number of Traveler : {trip?.userSelection?.traveler}</div>
+                    <div className='rounded-full bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700'>💵 {trip?.userSelection?.budget} Budget</div>
             </div>
           </div>
-          <Button><IoMdSend/></Button> 
+          <Button
+            type='button'
+            className="self-start rounded-full"
+            onClick={handleShareTrip}
+            title='Share trip'
+          >
+            <IoMdSend/>
+          </Button> 
         </div>
     </div>
 

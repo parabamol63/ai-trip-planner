@@ -1,5 +1,5 @@
-import { GetPlaceDetails, PHOTO_REF_URL } from '@/service/GlobalApi';
-import React, { useEffect, useState } from 'react'
+import { getBestDestinationPhoto } from '@/service/GlobalApi';
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom';
 
 function UserTripCardItem({trip}) {
@@ -9,19 +9,30 @@ function UserTripCardItem({trip}) {
     trip&&GetPlacePhoto();
   },[trip])
 
-  const GetPlacePhoto=async()=>{
-    const data={
-      textQuery:trip?.userSelection?.location.label
+  const GetPlacePhoto = async () => {
+    if (trip?.coverImageUrl) {
+      setPhotoUrl(trip.coverImageUrl)
+      return
     }
-    const result= await GetPlaceDetails(data).then(resp=>{
-      const photoUrl=PHOTO_REF_URL.replace('{NAME}',resp.data.places[0].photos[3].name)
-      setPhotoUrl(photoUrl);
-    })
+
+    const locationLabel = trip?.userSelection?.location?.label
+    if (!locationLabel) {
+      setPhotoUrl(undefined)
+      return
+    }
+
+    try {
+      const coverImageUrl = await getBestDestinationPhoto(locationLabel)
+      setPhotoUrl(coverImageUrl || undefined)
+    } catch (error) {
+      console.error('Failed to fetch trip card image:', error)
+      setPhotoUrl(undefined)
+    }
   }
   return (
    <Link to={'/view-trip/'+trip?.id}>
     <div className='hover:scale-105 transition-all hover:shadow-sm'>
-     <img src={photoUrl ? photoUrl : '/public/road-trip-vacation.jpg'}  className='rounded-xl h-[200px] w-full object-cover'/>
+     <img src={photoUrl ? photoUrl : '/road-trip-vacation.jpg'} alt={trip?.userSelection?.location?.label || 'Trip destination'} className='rounded-xl h-[200px] w-full object-cover'/>
       <div>
       <h2 className='font-medium text-lg'>{trip?.userSelection?.location?.label}</h2>
       <h2 className="text-sm text-gray-600" >{trip?.userSelection?.noOfDays} Days trip with {trip?.userSelection?.budget} </h2>

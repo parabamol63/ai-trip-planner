@@ -1,0 +1,56 @@
+.create-trip-hero-background {
+  background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=400&fit=crop');
+  background-size: cover;
+  background-position: center;
+}
+
+.react-google-places-autocomplete__input {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: white !important;
+  border: 2px solid rgba(56, 189, 248, 0.4) !important;
+  border-radius: 12px !important;
+  padding: 14px !important;
+  font-size: 16px !important;
+  box-shadow: 0 12px 30px rgba(14, 165, 233, 0.15) !important;
+}
+
+.react-google-places-autocomplete__input:focus {
+  border-color: rgba(56, 189, 248, 0.8) !important;
+  outline: none !important;
+}
+
+.react-google-places-autocomplete__menu {
+  background-color: rgba(15, 23, 42, 0.7) !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  border-radius: 12px !important;
+  margin-top: 4px !important;
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 9999 !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.react-google-places-autocomplete__menu-list {
+  background-color: transparent !important;
+  z-index: 9999 !important;
+}
+
+.react-google-places-autocomplete__menu-item {
+  background-color: transparent !important;
+  color: #e0f2fe !important;
+  padding: 12px !important;
+  cursor: pointer !important;
+  z-index: 9999 !important;
+}
+
+.react-google-places-autocomplete__menu-item:hover {
+  background-color: rgba(56, 189, 248, 0.15) !important;
+  color: #ffffff !important;
+}
+
+.react-google-places-autocomplete__menu-item--active {
+  background-color: rgba(56, 189, 248, 0.22) !important;
+  color: #ffffff !important;
+}

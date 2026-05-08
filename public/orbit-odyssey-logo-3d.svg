@@ -1,0 +1,74 @@
+<svg width="980" height="320" viewBox="0 0 980 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGlow" x1="120" y1="40" x2="880" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF6FF"/>
+    </linearGradient>
+    <linearGradient id="planetFront" x1="135" y1="70" x2="255" y2="235" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#56B9BE"/>
+      <stop offset="1" stop-color="#2B7F89"/>
+    </linearGradient>
+    <linearGradient id="planetSide" x1="104" y1="88" x2="180" y2="248" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2F8E98"/>
+      <stop offset="1" stop-color="#246873"/>
+    </linearGradient>
+    <linearGradient id="ringFront" x1="66" y1="148" x2="312" y2="172" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#153E69"/>
+      <stop offset="1" stop-color="#255D8B"/>
+    </linearGradient>
+    <linearGradient id="ringBack" x1="92" y1="112" x2="286" y2="197" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C3058"/>
+      <stop offset="1" stop-color="#194976"/>
+    </linearGradient>
+    <linearGradient id="textBlue" x1="370" y1="96" x2="740" y2="196" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1B5C8F"/>
+      <stop offset="1" stop-color="#24456B"/>
+    </linearGradient>
+    <linearGradient id="textGold" x1="370" y1="168" x2="745" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3B33A"/>
+      <stop offset="1" stop-color="#E39419"/>
+    </linearGradient>
+    <filter id="softShadow" x="0" y="0" width="980" height="320" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0E3359" flood-opacity="0.14"/>
+    </filter>
+    <filter id="planetShadow" x="44" y="36" width="292" height="230" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#123E64" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="980" height="320" rx="40" fill="url(#bgGlow)"/>
+
+  <g filter="url(#softShadow)">
+    <rect x="28" y="28" width="924" height="264" rx="30" fill="white" fill-opacity="0.78"/>
+  </g>
+
+  <g transform="translate(54 42)" filter="url(#planetShadow)">
+    <path d="M134 26L164 66H104L134 26Z" fill="#184F7A"/>
+    <path d="M134 42L151 66H117L134 42Z" fill="#7DB4D2"/>
+
+    <ellipse cx="141" cy="114" rx="92" ry="99" fill="url(#planetFront)"/>
+    <path d="M93 38C67 63 53 101 53 144C53 187 69 210 88 225C77 196 75 150 75 108C75 77 81 53 93 38Z" fill="url(#planetSide)"/>
+
+    <path d="M123 45C158 37 197 51 212 79C177 61 144 63 123 45Z" fill="white" fill-opacity="0.18"/>
+    <path d="M146 58C179 64 200 82 201 106C201 127 188 146 167 154C143 163 121 153 113 137C106 122 112 105 126 97C144 87 170 95 185 111" stroke="white" stroke-opacity="0.16" stroke-width="20" stroke-linecap="round"/>
+
+    <ellipse cx="138" cy="124" rx="119" ry="33" transform="rotate(-13 138 124)" fill="url(#ringBack)"/>
+    <ellipse cx="138" cy="124" rx="102" ry="22" transform="rotate(-13 138 124)" fill="white"/>
+    <path d="M33 142C41 116 83 101 133 101C186 101 231 118 245 143C230 163 188 176 138 176C85 176 43 163 33 142Z" fill="url(#ringFront)"/>
+    <path d="M57 141C67 125 97 115 133 115C170 115 202 126 220 144" stroke="#2A6A9A" stroke-width="7" stroke-linecap="round" opacity="0.32"/>
+
+    <path d="M7 104C7 96 13 90 21 90C29 90 35 96 35 104V127H7V104Z" fill="#1F5A8A"/>
+    <circle cx="21" cy="81" r="10" fill="#1F5A8A"/>
+
+    <circle cx="278" cy="172" r="22" fill="#E9A92A"/>
+    <path d="M282 158L292 164L281 183L267 187L271 169L282 158Z" fill="white"/>
+  </g>
+
+  <g transform="translate(356 86)">
+    <text x="0" y="72" fill="url(#textBlue)" font-family="Trebuchet MS, Verdana, Arial, sans-serif" font-size="86" font-weight="700" letter-spacing="10">ORBIT</text>
+    <text x="0" y="154" fill="url(#textGold)" font-family="Trebuchet MS, Verdana, Arial, sans-serif" font-size="86" font-weight="700" letter-spacing="6">ODYSSEY</text>
+    <text x="2" y="212" fill="#325E89" font-family="Trebuchet MS, Verdana, Arial, sans-serif" font-size="26" font-weight="600" letter-spacing="2.8">
+      ADVENTUROUS &amp; GLOBAL TRIP PLANNING
+    </text>
+  </g>
+</svg>
